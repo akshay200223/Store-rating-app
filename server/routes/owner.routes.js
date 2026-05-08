@@ -6,10 +6,8 @@ const role = require('../middleware/role');
 
 router.use(auth, role('owner'));
 
-// Get owner's store info
 router.get('/store', ownerController.getMyStore);
 
-// Get all ratings submitted for owner's store
 router.get('/ratings', ownerController.getStoreRatings);
 
 module.exports = router;

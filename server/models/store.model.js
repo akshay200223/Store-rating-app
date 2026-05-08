@@ -36,7 +36,6 @@ const StoreModel = {
     return result.rows[0];
   },
 
-  // Get all stores with optional search and the requesting user's rating
   async getAll({ search, userId } = {}) {
     let query = `
       SELECT

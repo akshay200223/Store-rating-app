@@ -5,13 +5,10 @@ const adminController = require('../controllers/admin.controller');
 const auth = require('../middleware/auth');
 const role = require('../middleware/role');
 
-// All admin routes require auth + admin role
 router.use(auth, role('admin'));
 
-// Dashboard stats
 router.get('/stats', adminController.getStats);
 
-// Users
 router.get('/users',     adminController.getUsers);
 router.get('/users/:id', adminController.getUserById);
 router.post('/users',
@@ -29,7 +26,6 @@ router.post('/users',
 );
 router.delete('/users/:id', adminController.deleteUser);
 
-// Stores
 router.get('/stores',     adminController.getStores);
 router.post('/stores',
   [
@@ -42,7 +38,6 @@ router.post('/stores',
 );
 router.delete('/stores/:id', adminController.deleteStore);
 
-// Ratings
 router.get('/ratings', adminController.getRatings);
 
 module.exports = router;

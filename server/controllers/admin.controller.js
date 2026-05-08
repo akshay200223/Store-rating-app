@@ -4,7 +4,6 @@ const StoreModel = require('../models/store.model');
 const RatingModel = require('../models/rating.model');
 const pool = require('../config/db');
 
-// GET /api/admin/stats
 const getStats = async (req, res) => {
   try {
     const [users, stores, ratings] = await Promise.all([
@@ -24,13 +23,11 @@ const getStats = async (req, res) => {
   }
 };
 
-// GET /api/admin/users
 const getUsers = async (req, res) => {
   try {
     const { name, email, address, role, sortBy = 'name', order = 'asc' } = req.query;
     const users = await UserModel.getAll({ name, email, address, role });
 
-    // sort
     const sorted = [...users].sort((a, b) => {
       const aVal = (a[sortBy] || '').toString().toLowerCase();
       const bVal = (b[sortBy] || '').toString().toLowerCase();
@@ -44,7 +41,6 @@ const getUsers = async (req, res) => {
   }
 };
 
-// GET /api/admin/users/:id
 const getUserById = async (req, res) => {
   try {
     const user = await UserModel.findById(req.params.id);
@@ -52,7 +48,6 @@ const getUserById = async (req, res) => {
 
     let response = { ...user };
 
-    // If store owner, include their store's avg rating
     if (user.role === 'owner') {
       const store = await StoreModel.findByOwnerId(user.id);
       response.store = store || null;
@@ -65,7 +60,6 @@ const getUserById = async (req, res) => {
   }
 };
 
-// POST /api/admin/users
 const createUser = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -86,7 +80,6 @@ const createUser = async (req, res) => {
   }
 };
 
-// DELETE /api/admin/users/:id
 const deleteUser = async (req, res) => {
   try {
     await UserModel.delete(req.params.id);
@@ -97,7 +90,6 @@ const deleteUser = async (req, res) => {
   }
 };
 
-// GET /api/admin/stores
 const getStores = async (req, res) => {
   try {
     const { name, email, address, sortBy = 'name', order = 'asc' } = req.query;
@@ -116,7 +108,6 @@ const getStores = async (req, res) => {
   }
 };
 
-// POST /api/admin/stores
 const createStore = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -133,7 +124,6 @@ const createStore = async (req, res) => {
   }
 };
 
-// DELETE /api/admin/stores/:id
 const deleteStore = async (req, res) => {
   try {
     await StoreModel.delete(req.params.id);
@@ -144,7 +134,6 @@ const deleteStore = async (req, res) => {
   }
 };
 
-// GET /api/admin/ratings
 const getRatings = async (req, res) => {
   try {
     const ratings = await RatingModel.getAll();

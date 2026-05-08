@@ -8,12 +8,10 @@ export default function OwnerDashboard() {
   const [loading, setLoading] = useState(true)
   const [error,   setError]   = useState('')
 
-  // password change
   const [showPwForm, setShowPwForm] = useState(false)
   const [pwForm, setPwForm] = useState({ currentPassword: '', password: '', confirm: '' })
   const [pwMsg, setPwMsg] = useState({ type: '', text: '' })
 
-  // sorting
   const [sortConfig, setSortConfig] = useState({ key: 'user_name', direction: 'asc' })
 
   useEffect(() => {

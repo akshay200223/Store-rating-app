@@ -14,7 +14,7 @@ export default function ProtectedRoute({ allowedRoles }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    // Redirect to the correct dashboard for the logged-in role
+
     const redirectMap = { admin: '/admin', user: '/dashboard', owner: '/owner' }
     return <Navigate to={redirectMap[user.role] || '/login'} replace />
   }

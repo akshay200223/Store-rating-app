@@ -10,7 +10,6 @@ const generateToken = (user) => {
   );
 };
 
-// POST /api/auth/signup
 const signup = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -25,7 +24,6 @@ const signup = async (req, res) => {
       return res.status(409).json({ message: 'Email already in use' });
     }
 
-    // only normal users can self-register
     const user = await UserModel.create({ name, email, password, address, role: 'user' });
     const token = generateToken(user);
 
@@ -36,7 +34,6 @@ const signup = async (req, res) => {
   }
 };
 
-// POST /api/auth/login
 const login = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -66,7 +63,6 @@ const login = async (req, res) => {
   }
 };
 
-// PUT /api/auth/change-password
 const changePassword = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -79,7 +75,6 @@ const changePassword = async (req, res) => {
     const user = await UserModel.findByEmail(req.user.email ||
       (await UserModel.findById(req.user.id))?.email);
 
-    // have to fetch full record to compare password
     const fullUser = await require('../config/db').query(
       'SELECT * FROM users WHERE id = $1', [req.user.id]
     );

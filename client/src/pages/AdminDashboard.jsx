@@ -19,10 +19,8 @@ export default function AdminDashboard() {
   const [newUser, setNewUser] = useState({ name: '', email: '', password: '', address: '', role: 'user' })
   const [formMsg, setFormMsg] = useState({ type: '', text: '' })
 
-  // filters
   const [filters, setFilters] = useState({ name: '', email: '', address: '', role: '' })
 
-  // sorting
   const [sortConfig, setSortConfig] = useState({ key: 'name', direction: 'asc' })
 
   useEffect(() => { fetchAll() }, [])
@@ -78,7 +76,6 @@ export default function AdminDashboard() {
     }
   }
 
-  // Sorting helper
   const handleSort = (key) => {
     setSortConfig(prev => ({
       key,
@@ -104,7 +101,6 @@ export default function AdminDashboard() {
     return <span> {sortConfig.direction === 'asc' ? '↑' : '↓'}</span>
   }
 
-  // Filtering
   const filteredUsers = users.filter(u => {
     if (filters.name && !u.name.toLowerCase().includes(filters.name.toLowerCase())) return false
     if (filters.email && !u.email.toLowerCase().includes(filters.email.toLowerCase())) return false
@@ -146,7 +142,6 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        { }
         <div style={styles.statsRow}>
           {[
             { label: 'Total Users',   value: users.length,   color: 'var(--clr-primary)' },
@@ -160,7 +155,6 @@ export default function AdminDashboard() {
           ))}
         </div>
 
-        { }
         {showUserForm && (
           <div className="card" style={{ marginBottom: '1.5rem' }}>
             <h2 style={{ marginBottom: '1rem', fontSize: '1rem' }}>Add New User</h2>
@@ -180,7 +174,6 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        { }
         {showStoreForm && (
           <div className="card" style={{ marginBottom: '1.5rem' }}>
             <h2 style={{ marginBottom: '1rem', fontSize: '1rem' }}>Add New Store</h2>
@@ -200,7 +193,6 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        { }
         {(tab === 'Users' || tab === 'Stores') && (
           <div className="card" style={{ marginBottom: '1rem', padding: '1rem' }}>
             <div style={{ display: 'flex', gap: '.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -221,7 +213,6 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        { }
         <div style={styles.tabs}>
           {TABS.map(t => (
             <button key={t} id={`tab-${t.toLowerCase()}`}

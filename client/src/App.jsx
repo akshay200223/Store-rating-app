@@ -11,12 +11,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public */}
+
         <Route path="/"        element={<Navigate to="/login" replace />} />
         <Route path="/login"   element={<Login />} />
         <Route path="/signup"  element={<Signup />} />
 
-        {/* Protected by role */}
         <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
           <Route path="/admin"  element={<AdminDashboard />} />
         </Route>
@@ -29,7 +28,6 @@ export default function App() {
           <Route path="/owner"  element={<OwnerDashboard />} />
         </Route>
 
-        {/* Fallback */}
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>

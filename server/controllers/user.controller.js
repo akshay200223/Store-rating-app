@@ -2,7 +2,6 @@ const { validationResult } = require('express-validator');
 const StoreModel  = require('../models/store.model');
 const RatingModel = require('../models/rating.model');
 
-// GET /api/user/stores
 const getStores = async (req, res) => {
   try {
     const { search, sortBy = 'name', order = 'asc' } = req.query;
@@ -21,7 +20,6 @@ const getStores = async (req, res) => {
   }
 };
 
-// POST /api/user/ratings
 const submitRating = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -49,7 +47,6 @@ const submitRating = async (req, res) => {
   }
 };
 
-// PUT /api/user/ratings/:id
 const updateRating = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {

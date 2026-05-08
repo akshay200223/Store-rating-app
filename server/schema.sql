@@ -1,12 +1,7 @@
--- ============================================================
--- Store Rating App - Database Schema
--- Run this file once to set up your PostgreSQL database
--- ============================================================
 
--- Create ENUM for user roles
+
 CREATE TYPE user_role AS ENUM ('admin', 'user', 'owner');
 
--- Users table
 CREATE TABLE IF NOT EXISTS users (
   id         SERIAL PRIMARY KEY,
   name       VARCHAR(60)  NOT NULL,
@@ -17,7 +12,6 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMP    NOT NULL DEFAULT NOW()
 );
 
--- Stores table
 CREATE TABLE IF NOT EXISTS stores (
   id         SERIAL PRIMARY KEY,
   name       VARCHAR(60)  NOT NULL,
@@ -27,7 +21,6 @@ CREATE TABLE IF NOT EXISTS stores (
   created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
--- Ratings table (one rating per user per store)
 CREATE TABLE IF NOT EXISTS ratings (
   id         SERIAL PRIMARY KEY,
   user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -37,14 +30,11 @@ CREATE TABLE IF NOT EXISTS ratings (
   UNIQUE(user_id, store_id)
 );
 
--- Indexes for common query patterns
 CREATE INDEX IF NOT EXISTS idx_ratings_store   ON ratings(store_id);
 CREATE INDEX IF NOT EXISTS idx_ratings_user    ON ratings(user_id);
 CREATE INDEX IF NOT EXISTS idx_stores_owner    ON stores(owner_id);
 CREATE INDEX IF NOT EXISTS idx_users_email     ON users(email);
 
--- Seed: default admin account
--- Password: Admin@1234  (change after first login!)
 INSERT INTO users (name, email, password, address, role)
 VALUES (
   'System Administrator',

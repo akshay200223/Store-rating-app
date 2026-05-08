@@ -41,7 +41,6 @@ const RatingModel = {
     return result.rows;
   },
 
-  // ratings for a specific store (owner view)
   async getByStore(store_id) {
     const result = await pool.query(
       `SELECT r.id, r.rating, r.created_at,

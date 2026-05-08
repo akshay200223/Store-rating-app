@@ -14,12 +14,10 @@ export default function UserDashboard() {
   const [msg,     setMsg]     = useState({ type: '', text: '' })
   const [submitting, setSubmitting] = useState(false)
 
-  // password change
   const [showPwForm, setShowPwForm] = useState(false)
   const [pwForm, setPwForm] = useState({ currentPassword: '', password: '', confirm: '' })
   const [pwMsg, setPwMsg] = useState({ type: '', text: '' })
 
-  // sorting
   const [sortConfig, setSortConfig] = useState({ key: 'name', direction: 'asc' })
 
   useEffect(() => { fetchStores() }, [])

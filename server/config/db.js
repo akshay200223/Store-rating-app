@@ -9,7 +9,6 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD,
 });
 
-// test connection on startup
 pool.connect((err, client, release) => {
   if (err) {
     console.error('Error connecting to database:', err.stack);

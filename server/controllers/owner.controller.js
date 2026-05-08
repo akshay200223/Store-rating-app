@@ -1,7 +1,6 @@
 const StoreModel  = require('../models/store.model');
 const RatingModel = require('../models/rating.model');
 
-// GET /api/owner/store
 const getMyStore = async (req, res) => {
   try {
     const store = await StoreModel.findByOwnerId(req.user.id);
@@ -15,7 +14,6 @@ const getMyStore = async (req, res) => {
   }
 };
 
-// GET /api/owner/ratings
 const getStoreRatings = async (req, res) => {
   try {
     const store = await StoreModel.findByOwnerId(req.user.id);

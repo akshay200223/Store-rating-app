@@ -16,7 +16,7 @@ export default function Login() {
     setLoading(true)
     try {
       const { data } = await login(form)
-      // Store user info + token
+
       localStorage.setItem('token', data.token)
       localStorage.setItem('user', JSON.stringify({ ...data.user, token: data.token }))
 
